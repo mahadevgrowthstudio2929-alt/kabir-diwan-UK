@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090806">
+
+<title>KBIR DIWAN (UK) | Cricket Analysis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #e9c46a;
+    --light-gold: #ffe8a3;
+    --dark-gold: #8f6422;
+    --black: #090806;
+}
+
+body {
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+    background:
+        radial-gradient(ellipse at 50% 0%, #493316 0%, transparent 48%),
+        radial-gradient(ellipse at bottom, #241808 0%, #090806 65%);
+    font-family: 'Inter', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .17;
+    background-image:
+    radial-gradient(#e9c46a 0.7px, transparent 0.7px);
+    background-size: 25px 25px;
+}
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    padding: 23px 21px 17px;
+    border-radius: 25px;
+    background: linear-gradient(
+        155deg,
+        #211a0f 0%,
+        #100e09 45%,
+        #191208 100%
+    );
+    border: 1px solid rgba(233,196,106,.48);
+    box-shadow:
+        0 0 35px rgba(211,159,57,.13),
+        0 25px 70px rgba(0,0,0,.7),
+        inset 0 0 25px rgba(233,196,106,.04);
+    text-align: center;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ffe8a3, transparent);
+    animation: shine 4s infinite;
+}
+
+@keyframes shine {
+    100% { left: 150%; }
+}
+
+.top-label {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 30px;
+    border: 1px solid rgba(233,196,106,.35);
+    background: rgba(233,196,106,.07);
+    color: var(--light-gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.logo-box {
+    width: 94px;
+    height: 94px;
+    margin: 15px auto 12px;
+    padding: 4px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    box-shadow:
+        0 0 15px rgba(233,196,106,.3),
+        0 0 35px rgba(233,196,106,.12);
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #21190d;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px rgba(233,196,106,.2); }
+    to { box-shadow: 0 0 27px rgba(233,196,106,.5); }
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 7vw, 32px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(
+        180deg,
+        #fff2c2,
+        #e9c46a 50%,
+        #a87829
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.country {
+    margin-top: 5px;
+    color: #c5a96b;
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.divider {
+    width: 75%;
+    height: 1px;
+    margin: 17px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #b88a3c,
+        transparent
+    );
+}
+
+.description {
+    color: #c4bda9;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    color: var(--light-gold);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 11px;
+}
+
+.features {
+    display: grid;
+    gap: 8px;
+    text-align: left;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: linear-gradient(
+        100deg,
+        rgba(233,196,106,.10),
+        rgba(233,196,106,.025)
+    );
+    border: 1px solid rgba(233,196,106,.13);
+}
+
+.icon {
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(233,196,106,.12);
+    font-size: 15px;
+}
+
+.feature-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #f3e6c7;
+    letter-spacing: .2px;
+}
+
+.feature-text small {
+    display: block;
+    color: #9d9178;
+    font-size: 9px;
+    font-weight: 400;
+    margin-top: 3px;
+}
+
+.join-btn {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px;
+    border: 1px solid #ffe6a0;
+    border-radius: 12px;
+    background: linear-gradient(
+        110deg,
+        #9c6b20,
+        #f0ce77,
+        #b17b28
+    );
+    color: #171006;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    box-shadow:
+        0 5px 22px rgba(233,196,106,.22),
+        inset 0 1px 0 rgba(255,255,255,.5);
+    animation: buttonGlow 2s infinite alternate;
+    transition: .25s;
+}
+
+.join-btn:active {
+    transform: scale(.97);
+}
+
+@keyframes buttonGlow {
+    from { box-shadow: 0 0 12px rgba(233,196,106,.2); }
+    to { box-shadow: 0 0 27px rgba(233,196,106,.5); }
+}
+
+.join-btn span {
+    font-size: 17px;
+}
+
+.note {
+    margin-top: 10px;
+    font-size: 9px;
+    color: #887d68;
+}
+
+.footer {
+    margin-top: 17px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(233,196,106,.12);
+    color: #81745e;
+    font-size: 9px;
+    letter-spacing: .5px;
+}
+
+.footer strong {
+    color: #d6b46b;
+    font-weight: 700;
+}
+
+@media(max-height: 700px) {
+    .card {
+        padding: 14px 18px 12px;
+    }
+    .logo-box {
+        width: 72px;
+        height: 72px;
+        margin: 9px auto;
+    }
+    .divider {
+        margin: 11px auto;
+    }
+    .description {
+        margin-bottom: 9px;
+    }
+    .features {
+        gap: 6px;
+    }
+    .feature {
+        padding: 7px 10px;
+    }
+    .join-btn {
+        margin-top: 12px;
+        padding: 12px;
+    }
+    .footer {
+        margin-top: 11px;
+        padding-top: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <div class="top-label">♛ THE ROYAL CRICKET EXPERIENCE ♛</div>
+
+    <div class="logo-box">
+        <img src="logo.png" alt="KBIR DIWAN Logo"
+        onerror="this.style.display='none'">
+    </div>
+
+    <h1>KBIR DIWAN</h1>
+    <div class="country">UNITED KINGDOM</div>
+
+    <div class="divider"></div>
+
+    <p class="description">
+        A dedicated cricket analysis community featuring
+        match insights, toss updates and detailed reports.
+    </p>
+
+    <div class="section-title">♛ WHAT WE COVER ♛</div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="icon">🏏</div>
+            <div class="feature-text">
+                CRICKET MATCH ANALYSIS
+                <small>Match insights & team assessment</small>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="icon">👑</div>
+            <div class="feature-text">
+                TOSS ANALYSIS & UPDATES
+                <small>Pre-match toss information</small>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="icon">📊</div>
+            <div class="feature-text">
+                MATCH REPORTS
+                <small>Game breakdowns & cricket insights</small>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="icon">⚡</div>
+            <div class="feature-text">
+                CRICKET COMMUNITY
+                <small>Stay connected with match discussions</small>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="join-btn" onclick="joinTelegram()">
+        <span>✦</span> JOIN TELEGRAM CHANNEL <span>➜</span>
+    </button>
+
+    <div class="note">
+        Independent cricket analysis & informational content.
+    </div>
+
+    <div class="footer">
+        POWERED BY <strong>MAHADEV GROWTH STUDIO</strong>
+        <br>
+        Ads managed by <strong>@MGSAds</strong>
+    </div>
+
+</main>
+
+<script>
+function joinTelegram() {
+    window.open(
+        "https://t.me/+eHBcpVxsSwowMmZl",
+        "_blank",
+        "noopener,noreferrer"
+    );
+}
+</script>
+
+</body>
+</html>
